@@ -1,0 +1,33 @@
+:root {
+  --bg-color: #0A192F;
+  --card-bg: #112240;
+  --text-primary: #CCD6F6;
+  --accent-color: #64FFDA;
+  --warning-color: #FF9F1C;
+  --danger-color: #EF4444;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+}
+
+#app {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+}
+
+/* Element Plus Dark Theme Overrides */
+.el-menu { background-color: var(--card-bg) !important; border-right: none !important; }
+.el-menu-item { color: var(--text-primary) !important; }
+.el-menu-item.is-active { background-color: rgba(100, 255, 218, 0.1) !important; color: var(--accent-color) !important; }
+.el-card { background-color: var(--card-bg) !important; border: 1px solid #233554 !important; color: var(--text-primary) !important; }
+.el-table { background-color: transparent !important; --el-table-tr-bg-color: transparent !important; --el-table-header-bg-color: rgba(255,255,255,0.05) !important; --el-table-text-color: var(--text-primary) !important; --el-table-header-text-color: var(--accent-color) !important; }
+.el-button--primary { background-color: var(--accent-color) !important; color: #0A192F !important; border: none !important; }
+.el-tag { border: none !important; }
+.el-dialog { background-color: var(--card-bg) !important; color: var(--text-primary) !important; }
+.el-input__wrapper { background-color: #233554 !important; box-shadow: none !important; }
+.el-input__inner { color: white !important; }
