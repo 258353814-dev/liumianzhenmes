@@ -49,18 +49,28 @@ import * as echarts from 'echarts'
 
 const balanceList = ref([])
 const chartRef = ref(null)
+let myChart = null
 
 const fetchData = async () => {
-  const res = await getMaterialBalance()
-  if (res.data.code === 200) {
-    balanceList.value = res.data.data.list
-    initChart(res.data.data.sankey)
+  try {
+    const res = await getMaterialBalance()
+    if (res.data.code === 200) {
+      balanceList.value = res.data.data.list
+      // 确保 DOM 更新后再初始化图表
+      nextTick(() => {
+        initChart(res.data.data.sankey)
+      })
+    }
+  } catch (error) {
+    console.error('Failed to fetch material balance:', error)
   }
 }
 
 const initChart = (data) => {
   if (!chartRef.value) return
-  const myChart = echarts.init(chartRef.value)
+  if (myChart) myChart.dispose() // 销毁旧实例
+  
+  myChart = echarts.init(chartRef.value)
   const option = {
     backgroundColor: 'transparent',
     tooltip: { trigger: 'item', triggerOn: 'mousemove' },
@@ -79,6 +89,5 @@ const initChart = (data) => {
 
 onMounted(() => {
   fetchData()
-  nextTick(() => initChart({ nodes: [], links: [] })) // 初始占位
 })
 </script>

@@ -25,6 +25,7 @@
 import { ref, onMounted } from 'vue'
 import { getWorkOrders, updateOrderStatus } from '../api/mes'
 import { ElMessage } from 'element-plus'
+console.log('WorkOrder Component Loaded') // <--- 添加这行
 
 const orders = ref([])
 const fetchOrders = async () => {
